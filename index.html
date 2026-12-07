@@ -49,49 +49,66 @@
       <label class="ctrl is-off" data-modes="plant">
         <input type="checkbox" id="link-cameras">
         Link cameras
-      </label>    </div>
+      </label>
+    </div>
   </header>
 
+  <!-- Each pane: a header (title + reset) and a viewport that holds the 3D canvas.
+       On wide screens the header floats over the canvas; on phones it sits above it. -->
   <main class="stage" id="stage" data-mode="scene">
     <section class="pane" id="pane-a">
-      <div class="pane-label"><span class="dot"></span><div><div class="pane-title"></div><div class="pane-sub"></div></div></div>
-      <button class="pane-reset" type="button" title="Reset view (R)" aria-label="Reset view">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-      </button>
-      <div class="stats" id="stats" hidden>
-        <div class="stat stat-main" title="Pointwise intersection over union on the downsampled cloud: points in both the predicted group and the ground truth, divided by points in either.">
-          <span class="stat-value" id="stat-iou"></span><span class="stat-label">IoU</span>
-        </div>
-        <div class="stat" title="Diagonal of the percent confusion matrix in Cluster_3d_Testing.py: of the hand-segmented points that fell in this group's clusters, the percentage that belong to this plant.">
-          <span class="stat-value" id="stat-purity"></span><span class="stat-label">% based</span>
-        </div>
-        <div class="stat" title="Number of HDBSCAN clusters merged into this plant's group by majority vote.">
-          <span class="stat-value" id="stat-clusters"></span><span class="stat-label">Clusters merged</span>
-        </div>
+      <div class="pane-head">
+        <div class="pane-label"><span class="dot"></span><div><div class="pane-title"></div><div class="pane-sub"></div></div></div>
+        <button class="pane-reset" type="button" title="Reset view (R)" aria-label="Reset view">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
       </div>
-      <div class="loader" hidden><div class="spinner"></div><div class="loader-text"></div><div class="loader-bar"><span></span></div></div>
+      <div class="viewport">
+        <div class="loader" hidden><div class="spinner"></div><div class="loader-text"></div><div class="loader-bar"><span></span></div></div>
+      </div>
     </section>
+
+    <div class="stats" id="stats" hidden>
+      <div class="stat stat-main" title="Pointwise intersection over union on the downsampled cloud: points in both the predicted group and the ground truth, divided by points in either.">
+        <span class="stat-value" id="stat-iou"></span><span class="stat-label">IoU</span>
+      </div>
+      <div class="stat" title="Diagonal of the percent confusion matrix in Cluster_3d_Testing.py: of the hand-segmented points that fell in this group's clusters, the percentage that belong to this plant.">
+        <span class="stat-value" id="stat-purity"></span><span class="stat-label">% based</span>
+      </div>
+      <div class="stat" title="Number of HDBSCAN clusters merged into this plant's group by majority vote.">
+        <span class="stat-value" id="stat-clusters"></span><span class="stat-label">Clusters merged</span>
+      </div>
+    </div>
 
     <section class="pane" id="pane-b">
-      <div class="pane-label"><span class="dot"></span><div><div class="pane-title"></div><div class="pane-sub"></div></div></div>
-      <button class="pane-reset" type="button" title="Reset view (R)" aria-label="Reset view">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-      </button>
-      <aside class="legend" id="legend" hidden>
-        <div class="legend-head"><span>Plant groups</span><span class="legend-meta" id="legend-meta"></span></div>
-        <div class="legend-cols"><span>Plant</span><span>IoU</span></div>
-        <ol class="legend-list" id="legend-list"></ol>
-        <p class="legend-note">Hover to highlight · click to inspect</p>
-      </aside>
-      <div class="loader" hidden><div class="spinner"></div><div class="loader-text"></div><div class="loader-bar"><span></span></div></div>
+      <div class="pane-head">
+        <div class="pane-label"><span class="dot"></span><div><div class="pane-title"></div><div class="pane-sub"></div></div></div>
+        <button class="pane-reset" type="button" title="Reset view (R)" aria-label="Reset view">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+      </div>
+      <div class="viewport">
+        <div class="loader" hidden><div class="spinner"></div><div class="loader-text"></div><div class="loader-bar"><span></span></div></div>
+      </div>
     </section>
 
+    <aside class="legend" id="legend" hidden>
+      <div class="legend-head"><span>Plant groups</span><span class="legend-meta" id="legend-meta"></span></div>
+      <div class="legend-cols"><span>Plant</span><span>IoU</span></div>
+      <ol class="legend-list" id="legend-list"></ol>
+      <p class="legend-note" id="legend-note">Hover to highlight · click to inspect</p>
+    </aside>
+
     <section class="pane" id="pane-c">
-      <div class="pane-label"><span class="dot"></span><div><div class="pane-title"></div><div class="pane-sub"></div></div></div>
-      <button class="pane-reset" type="button" title="Reset view (R)" aria-label="Reset view">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-      </button>
-      <div class="loader" hidden><div class="spinner"></div><div class="loader-text"></div><div class="loader-bar"><span></span></div></div>
+      <div class="pane-head">
+        <div class="pane-label"><span class="dot"></span><div><div class="pane-title"></div><div class="pane-sub"></div></div></div>
+        <button class="pane-reset" type="button" title="Reset view (R)" aria-label="Reset view">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+      </div>
+      <div class="viewport">
+        <div class="loader" hidden><div class="spinner"></div><div class="loader-text"></div><div class="loader-bar"><span></span></div></div>
+      </div>
     </section>
   </main>
 

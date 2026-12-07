@@ -26,13 +26,15 @@ const fmt = (n) => n.toLocaleString("en-US");
 class Viewer {
   constructor(pane, { splats = false } = {}) {
     this.pane = pane;
+    this.viewport = $(".viewport", pane);  // the canvas fills this element
     this.visible = false;
+    this.onScreen = true;  // false while scrolled out of view (phones), to save battery
     this.home = null;
 
     this.renderer = new THREE.WebGLRenderer({ antialias: !splats });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setClearColor(BACKGROUND, 1);
-    pane.prepend(this.renderer.domElement);
+    this.viewport.prepend(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
@@ -52,7 +54,9 @@ class Viewer {
     const markLead = () => { state.lead = this; };
     this.renderer.domElement.addEventListener("pointerdown", markLead);
     this.renderer.domElement.addEventListener("wheel", markLead, { passive: true });
-    new ResizeObserver(() => this.resize()).observe(pane);
+    new ResizeObserver(() => this.resize()).observe(this.viewport);
+    new IntersectionObserver(([entry]) => { this.onScreen = entry.isIntersecting; })
+      .observe(this.viewport);
   }
 
   setTransform({ quaternion, position }) {
@@ -74,8 +78,8 @@ class Viewer {
   }
 
   resize() {
-    const w = this.pane.clientWidth;
-    const h = this.pane.clientHeight;
+    const w = this.viewport.clientWidth;
+    const h = this.viewport.clientHeight;
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
@@ -392,7 +396,7 @@ function animate() {
     if (!v.visible) continue;
     if (!linked) v.controls.update();
     else if (v !== lead) { v.controls.update(); v.copyPose(lead); }
-    v.render();
+    if (v.onScreen) v.render();
   }
 }
 
@@ -441,8 +445,9 @@ function buildUI() {
   ].join(" → ");
   const touch = window.matchMedia("(pointer: coarse)").matches;
   $("#hint").textContent = touch
-    ? "Drag to rotate · pinch to zoom · two fingers to pan"
+    ? "One finger rotates · pinch to zoom · two fingers pan · scroll the page from the title bars"
     : "Drag to rotate · scroll to zoom · right-drag to pan · ←/→ change plant · R reset view";
+  if (touch) $("#legend-note").textContent = "Tap a plant to inspect it";
 
   select.addEventListener("change", () => { setView(select.value); select.blur(); });
   window.addEventListener("hashchange", () => {

@@ -26,6 +26,8 @@ block pages opened from disk from loading the 3D files.
 - **←/→** step through the plants; **R** resets the camera.
 - **Link cameras** (plant view) makes the three panes move together.
 - Each view has its own URL (`#segmented`, `#plant-7`).
+- On phones each view gets its own full-width row. One finger on a view rotates it,
+  so scroll the page by dragging the title bars or the space between views.
 
 ## Updating the data
 
