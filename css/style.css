@@ -324,18 +324,19 @@ select:focus-visible, button:focus-visible, input:focus-visible {
   .pane-label { padding: 0; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .pane-reset { width: 38px; height: 38px; }
 
-  .viewport { position: relative; inset: auto; height: 60vh; height: 60svh; min-height: 260px; }
+  /* svh = screen height with the browser's toolbars showing */
+  .viewport { position: relative; inset: auto; height: 72vh; height: 72svh; min-height: 300px; }
   .stage[data-mode="scene"] .viewport,
-  .stage[data-mode="segmented"] .viewport { height: 68vh; height: 68svh; }
+  .stage[data-mode="segmented"] .viewport { height: 78vh; height: 78svh; }
   .stage[data-mode="plant"] #pane-b .viewport,
-  .stage[data-mode="plant"] #pane-c .viewport { height: 50vh; height: 50svh; }
+  .stage[data-mode="plant"] #pane-c .viewport { height: 66vh; height: 66svh; }
 
-  .stats, .legend { align-self: stretch; margin: 0; width: auto; max-height: none; }
-  .stats { justify-content: space-around; padding: 10px 4px; }
+  /* No plant list under the segmented scene on phones (use the dropdown). */
+  .legend { display: none !important; }
+
+  /* Scores go below the last plant view instead of over the splat. */
+  .stats { order: 1; align-self: stretch; margin: 0; justify-content: space-around; padding: 10px 4px; }
   .stat { padding: 0 8px; }
-  .legend-cols { display: none; }
-  .legend-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; }
-  .legend-list button { padding-top: 8px; padding-bottom: 8px; }
 
   .footer { padding: 12px 12px 16px; }
 }
