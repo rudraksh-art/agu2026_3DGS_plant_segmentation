@@ -1,0 +1,532 @@
+{
+ "generated": "2026-12-06T21:48:43",
+ "source": "Sep 25 - Bushmallow Pile - Cropped-splat.ply",
+ "params": {
+  "ransac": {
+   "distance_threshold": 0.05,
+   "ransac_n": 10,
+   "num_iterations": 1000
+  },
+  "ransac_seed": 0,
+  "downsample_every_k": 3,
+  "hdbscan": {
+   "min_cluster_size": 10,
+   "cluster_selection_epsilon": 0.005,
+   "cluster_selection_method": "leaf"
+  },
+  "gt_dist_thresh": 0.02,
+  "full_sh": false,
+  "gt_source": "main-cloud points"
+ },
+ "transform": {
+  "quaternion": [
+   -0.97626793,
+   0.0,
+   -0.20895906,
+   0.05689491
+  ],
+  "position": [
+   0.065648,
+   -0.162989,
+   0.050703
+  ]
+ },
+ "point_spacing": 0.001971,
+ "scene": {
+  "splat": "assets/scene.sog",
+  "num_splats": 1869152,
+  "bbox": {
+   "min": [
+    -1.3407,
+    -0.0371,
+    -1.2204
+   ],
+   "max": [
+    1.3476,
+    0.8416,
+    1.2142
+   ]
+  }
+ },
+ "segmented": {
+  "unassigned": "assets/unassigned_points.ply",
+  "assigned_points": 138535,
+  "unassigned_points": 198652,
+  "hdbscan_clusters": 6337,
+  "ground_points": 866195,
+  "mean_iou": 0.6495,
+  "bbox": {
+   "min": [
+    -1.3278,
+    0.0712,
+    -0.931
+   ],
+   "max": [
+    0.618,
+    0.8455,
+    0.9192
+   ]
+  }
+ },
+ "plants": [
+  {
+   "id": 1,
+   "name": "Plant 1",
+   "file": "Plant1.ply",
+   "color": "#1f77b4",
+   "splat": "assets/plants/Plant1_splat.ply",
+   "gt": "assets/plants/Plant1_gt.ply",
+   "pred": "assets/plants/Plant1_pred.ply",
+   "num_splats": 127327,
+   "gt_points": 42107,
+   "pred_points": 24370,
+   "clusters_merged": 735,
+   "iou": 0.5748,
+   "purity_pct": 100.0,
+   "bbox": {
+    "min": [
+     0.2233,
+     0.0586,
+     0.1884
+    ],
+    "max": [
+     0.7291,
+     0.7833,
+     0.654
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "name": "Plant 2",
+   "file": "Plant2.ply",
+   "color": "#aec7e8",
+   "splat": "assets/plants/Plant2_splat.ply",
+   "gt": "assets/plants/Plant2_gt.ply",
+   "pred": "assets/plants/Plant2_pred.ply",
+   "num_splats": 137797,
+   "gt_points": 43078,
+   "pred_points": 21742,
+   "clusters_merged": 855,
+   "iou": 0.4938,
+   "purity_pct": 100.0,
+   "bbox": {
+    "min": [
+     -1.4042,
+     0.003,
+     -0.1063
+    ],
+    "max": [
+     -0.5703,
+     0.5717,
+     0.6244
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "name": "Plant 3",
+   "file": "Plant3.ply",
+   "color": "#ff7f0e",
+   "splat": "assets/plants/Plant3_splat.ply",
+   "gt": "assets/plants/Plant3_gt.ply",
+   "pred": "assets/plants/Plant3_pred.ply",
+   "num_splats": 173635,
+   "gt_points": 56327,
+   "pred_points": 27985,
+   "clusters_merged": 1137,
+   "iou": 0.4866,
+   "purity_pct": 99.96,
+   "bbox": {
+    "min": [
+     -0.2464,
+     0.0317,
+     -1.05
+    ],
+    "max": [
+     0.5066,
+     0.893,
+     -0.3302
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "name": "Plant 4",
+   "file": "Plant4.ply",
+   "color": "#ffbb78",
+   "splat": "assets/plants/Plant4_splat.ply",
+   "gt": "assets/plants/Plant4_gt.ply",
+   "pred": "assets/plants/Plant4_pred.ply",
+   "num_splats": 5184,
+   "gt_points": 1423,
+   "pred_points": 1299,
+   "clusters_merged": 14,
+   "iou": 0.8785,
+   "purity_pct": 100.0,
+   "bbox": {
+    "min": [
+     -0.3591,
+     0.0151,
+     0.2965
+    ],
+    "max": [
+     -0.2944,
+     0.3539,
+     0.3585
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "name": "Plant 5",
+   "file": "Plant5.ply",
+   "color": "#98df8a",
+   "splat": "assets/plants/Plant5_splat.ply",
+   "gt": "assets/plants/Plant5_gt.ply",
+   "pred": "assets/plants/Plant5_pred.ply",
+   "num_splats": 4384,
+   "gt_points": 872,
+   "pred_points": 693,
+   "clusters_merged": 16,
+   "iou": 0.6956,
+   "purity_pct": 99.71,
+   "bbox": {
+    "min": [
+     -0.3857,
+     0.0065,
+     0.1229
+    ],
+    "max": [
+     -0.1914,
+     0.5527,
+     0.2945
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "name": "Plant 6",
+   "file": "Plant6.ply",
+   "color": "#d62728",
+   "splat": "assets/plants/Plant6_splat.ply",
+   "gt": "assets/plants/Plant6_gt.ply",
+   "pred": "assets/plants/Plant6_pred.ply",
+   "num_splats": 4744,
+   "gt_points": 1398,
+   "pred_points": 1151,
+   "clusters_merged": 20,
+   "iou": 0.7387,
+   "purity_pct": 82.86,
+   "bbox": {
+    "min": [
+     -0.4251,
+     0.013,
+     0.1298
+    ],
+    "max": [
+     -0.2084,
+     0.3457,
+     0.2026
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "name": "Plant 7",
+   "file": "Plant7.ply",
+   "color": "#ff9896",
+   "splat": "assets/plants/Plant7_splat.ply",
+   "gt": "assets/plants/Plant7_gt.ply",
+   "pred": "assets/plants/Plant7_pred.ply",
+   "num_splats": 20381,
+   "gt_points": 5926,
+   "pred_points": 4403,
+   "clusters_merged": 75,
+   "iou": 0.7383,
+   "purity_pct": 97.88,
+   "bbox": {
+    "min": [
+     -0.309,
+     0.0126,
+     0.0152
+    ],
+    "max": [
+     -0.2054,
+     0.5475,
+     0.1433
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "name": "Plant 8",
+   "file": "Plant8.ply",
+   "color": "#9467bd",
+   "splat": "assets/plants/Plant8_splat.ply",
+   "gt": "assets/plants/Plant8_gt.ply",
+   "pred": "assets/plants/Plant8_pred.ply",
+   "num_splats": 7777,
+   "gt_points": 2554,
+   "pred_points": 1897,
+   "clusters_merged": 35,
+   "iou": 0.7428,
+   "purity_pct": 97.88,
+   "bbox": {
+    "min": [
+     -0.2487,
+     0.0483,
+     -0.2041
+    ],
+    "max": [
+     -0.1698,
+     0.6628,
+     -0.0667
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "name": "Plant 9",
+   "file": "Plant9.ply",
+   "color": "#8c564b",
+   "splat": "assets/plants/Plant9_splat.ply",
+   "gt": "assets/plants/Plant9_gt.ply",
+   "pred": "assets/plants/Plant9_pred.ply",
+   "num_splats": 11290,
+   "gt_points": 3416,
+   "pred_points": 2321,
+   "clusters_merged": 63,
+   "iou": 0.6615,
+   "purity_pct": 95.15,
+   "bbox": {
+    "min": [
+     -0.3373,
+     0.0448,
+     -0.2214
+    ],
+    "max": [
+     -0.2587,
+     0.488,
+     -0.0594
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "name": "Plant 10",
+   "file": "Plant10.ply",
+   "color": "#c49c94",
+   "splat": "assets/plants/Plant10_splat.ply",
+   "gt": "assets/plants/Plant10_gt.ply",
+   "pred": "assets/plants/Plant10_pred.ply",
+   "num_splats": 8067,
+   "gt_points": 2560,
+   "pred_points": 2159,
+   "clusters_merged": 45,
+   "iou": 0.7977,
+   "purity_pct": 95.48,
+   "bbox": {
+    "min": [
+     -0.2853,
+     0.0303,
+     -0.3477
+    ],
+    "max": [
+     -0.1467,
+     0.7006,
+     -0.2756
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "name": "Plant 11",
+   "file": "Plant11.ply",
+   "color": "#e377c2",
+   "splat": "assets/plants/Plant11_splat.ply",
+   "gt": "assets/plants/Plant11_gt.ply",
+   "pred": "assets/plants/Plant11_pred.ply",
+   "num_splats": 9434,
+   "gt_points": 2947,
+   "pred_points": 2156,
+   "clusters_merged": 54,
+   "iou": 0.6937,
+   "purity_pct": 93.67,
+   "bbox": {
+    "min": [
+     -0.2938,
+     0.0509,
+     -0.2575
+    ],
+    "max": [
+     -0.178,
+     0.6337,
+     -0.1686
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "name": "Plant 12",
+   "file": "Plant12.ply",
+   "color": "#f7b6d2",
+   "splat": "assets/plants/Plant12_splat.ply",
+   "gt": "assets/plants/Plant12_gt.ply",
+   "pred": "assets/plants/Plant12_pred.ply",
+   "num_splats": 5062,
+   "gt_points": 1643,
+   "pred_points": 989,
+   "clusters_merged": 40,
+   "iou": 0.5574,
+   "purity_pct": 92.64,
+   "bbox": {
+    "min": [
+     -0.1797,
+     0.0469,
+     -0.3459
+    ],
+    "max": [
+     -0.0677,
+     0.2225,
+     -0.1734
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "name": "Plant 13",
+   "file": "Plant13.ply",
+   "color": "#c7c7c7",
+   "splat": "assets/plants/Plant13_splat.ply",
+   "gt": "assets/plants/Plant13_gt.ply",
+   "pred": "assets/plants/Plant13_pred.ply",
+   "num_splats": 198738,
+   "gt_points": 65822,
+   "pred_points": 38262,
+   "clusters_merged": 1019,
+   "iou": 0.5767,
+   "purity_pct": 99.96,
+   "bbox": {
+    "min": [
+     -0.3428,
+     0.065,
+     0.4556
+    ],
+    "max": [
+     0.2291,
+     0.5547,
+     0.9413
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "name": "Plant 14",
+   "file": "Plant14.ply",
+   "color": "#bcbd22",
+   "splat": "assets/plants/Plant14_splat.ply",
+   "gt": "assets/plants/Plant14_gt.ply",
+   "pred": "assets/plants/Plant14_pred.ply",
+   "num_splats": 12253,
+   "gt_points": 3618,
+   "pred_points": 2684,
+   "clusters_merged": 77,
+   "iou": 0.7418,
+   "purity_pct": 100.0,
+   "bbox": {
+    "min": [
+     0.2087,
+     0.0206,
+     -0.2419
+    ],
+    "max": [
+     0.3195,
+     0.7583,
+     -0.1363
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "name": "Plant 15",
+   "file": "Plant15.ply",
+   "color": "#dbdb8d",
+   "splat": "assets/plants/Plant15_splat.ply",
+   "gt": "assets/plants/Plant15_gt.ply",
+   "pred": "assets/plants/Plant15_pred.ply",
+   "num_splats": 18384,
+   "gt_points": 5835,
+   "pred_points": 3222,
+   "clusters_merged": 134,
+   "iou": 0.5217,
+   "purity_pct": 100.0,
+   "bbox": {
+    "min": [
+     -0.4789,
+     0.0221,
+     -0.8309
+    ],
+    "max": [
+     -0.1952,
+     0.3218,
+     -0.509
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "name": "Plant 16",
+   "file": "Plant16.ply",
+   "color": "#17becf",
+   "splat": "assets/plants/Plant16_splat.ply",
+   "gt": "assets/plants/Plant16_gt.ply",
+   "pred": "assets/plants/Plant16_pred.ply",
+   "num_splats": 18339,
+   "gt_points": 3698,
+   "pred_points": 1990,
+   "clusters_merged": 86,
+   "iou": 0.4309,
+   "purity_pct": 100.0,
+   "bbox": {
+    "min": [
+     -1.2698,
+     -0.0322,
+     -0.6995
+    ],
+    "max": [
+     -0.894,
+     0.4141,
+     -0.3099
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "name": "Plant 17",
+   "file": "Plant17.ply",
+   "color": "#9edae5",
+   "splat": "assets/plants/Plant17_splat.ply",
+   "gt": "assets/plants/Plant17_gt.ply",
+   "pred": "assets/plants/Plant17_pred.ply",
+   "num_splats": 11441,
+   "gt_points": 1704,
+   "pred_points": 1212,
+   "clusters_merged": 45,
+   "iou": 0.7113,
+   "purity_pct": 100.0,
+   "bbox": {
+    "min": [
+     -0.6194,
+     -0.0156,
+     -0.1492
+    ],
+    "max": [
+     -0.4785,
+     0.3478,
+     0.0281
+    ]
+   }
+  }
+ ]
+}
